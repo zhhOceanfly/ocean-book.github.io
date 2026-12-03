@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ocean识海</title>
+    <link rel="icon" href="/ocean-book.github.io/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/ocean-book.github.io/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/ocean-book.github.io/favicon-180.png" />
+    <script>
+      try {
+        var theme = localStorage.getItem("ocean-theme");
+        if (theme !== "dark" && theme !== "light") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+        var skins = ["ocean", "qinglv", "zhusha", "tianqing", "songyan", "ouhe", "liujin", "iris", "sand", "forest", "rose", "ink"];
+        var skin = localStorage.getItem("ocean-skin");
+        document.documentElement.dataset.skin = skins.indexOf(skin) >= 0 ? skin : "ocean";
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/ocean-book.github.io/assets/index-J1uFiGQW.js"></script>
+    <link rel="stylesheet" crossorigin href="/ocean-book.github.io/assets/index-BNkwB7A0.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
