@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>《智能简史》图解速记</title>
+<style>
+  :root { --bg:#f4f1ea; --ink:#1c2430; --muted:#667788; --line:#d8d2c6; --panel:#fff; --accent:#2f5d50; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:1.25rem 1rem 0.75rem; max-width:1100px; margin:0 auto; }
+  h1 { font-size:1.35rem; margin:0 0 0.35rem; }
+  p { margin:0; color:var(--muted); font-size:0.92rem; }
+  .tabs { display:flex; flex-wrap:wrap; gap:0.4rem; max-width:1100px; margin:0.75rem auto 0; padding:0 1rem; }
+  .tabs button { border:1px solid var(--line); background:var(--panel); padding:0.4rem 0.75rem; cursor:pointer; border-radius:4px; font-size:0.85rem; }
+  .tabs button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  main { max-width:1100px; margin:0 auto; padding:1rem; }
+  .section { display:none; }
+  .section.show { display:block; }
+  figure { margin:0 0 1.25rem; background:var(--panel); border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  figure img { width:100%; display:block; background:#eee; }
+  figcaption { padding:0.55rem 0.85rem; font-size:0.88rem; color:var(--muted); border-top:1px solid var(--line); }
+  .nav { display:flex; gap:0.5rem; justify-content:center; padding:0.5rem 1rem 1.5rem; }
+  .nav button { min-width:7rem; padding:0.55rem 1rem; border:1px solid var(--line); background:var(--panel); cursor:pointer; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>《智能简史》→ AI Agent 图解速记</h1>
+  <p>纯图片速记册 · 浏览器翻看，或直接打开各文件夹里的 PNG</p>
+</header>
+<div class="tabs" id="tabs"></div>
+<main id="main"></main>
+<div class="nav">
+  <button type="button" id="prev">上一组</button>
+  <button type="button" id="next">下一组</button>
+</div>
+<script>
+const album = [
+  {
+    name: "01 全书总览",
+    images: [
+      ["01-全书总览/01-五次智能大爆发-总览.png", "全书最核心：五次爆发叠层总览"],
+      ["01-全书总览/07-大脑演化时间线.png", "大脑演化时间线 + 五次突破定位"],
+      ["01-全书总览/09-一张图速记对照.png", "生物 ↔ AI 一张图对照"],
+      ["01-全书总览/11-五次爆发口诀速记.png", "五次爆发一句话口诀"],
+      ["01-全书总览/00-参考-脑演化与AI时间线素材.png", "参考素材：脑演化 / AI史 / 脑容量对比"]
+    ]
+  },
+  {
+    name: "02 五次突破",
+    images: [
+      ["02-五次突破/02-突破1-Steering-反应式Agent.png", "① Steering → 反应式 Agent"],
+      ["02-五次突破/03-突破2-Reinforcing-强化学习Agent.png", "② Reinforcing → 强化学习 Agent"],
+      ["02-五次突破/04-突破3-Simulating-世界模型Agent.png", "③ Simulating → 世界模型 Agent"],
+      ["02-五次突破/05-突破4-Mentalizing-他心Agent.png", "④ Mentalizing → 他心 Agent"],
+      ["02-五次突破/06-突破5-Speaking-LLM-Agent.png", "⑤ Speaking → LLM Agent"]
+    ]
+  },
+  {
+    name: "03 Agent 映射",
+    images: [
+      ["03-Agent映射速记/08-AI-Agent五层栈查漏.png", "五层 Agent 栈 · 症状查漏"],
+      ["03-Agent映射速记/10-当前AI卡在哪一层.png", "当前 AI 卡在哪一层"]
+    ]
+  }
+];
+
+let idx = 0;
+const tabs = document.getElementById("tabs");
+const main = document.getElementById("main");
+
+function render() {
+  tabs.innerHTML = "";
+  main.innerHTML = "";
+  album.forEach((sec, i) => {
+    const b = document.createElement("button");
+    b.textContent = sec.name;
+    b.className = i === idx ? "active" : "";
+    b.onclick = () => { idx = i; render(); window.scrollTo({top:0, behavior:"smooth"}); };
+    tabs.appendChild(b);
+
+    const section = document.createElement("div");
+    section.className = "section" + (i === idx ? " show" : "");
+    sec.images.forEach(([src, cap]) => {
+      const fig = document.createElement("figure");
+      fig.innerHTML = `<img src="${src}" alt="${cap}" loading="lazy" /><figcaption>${cap}</figcaption>`;
+      section.appendChild(fig);
+    });
+    main.appendChild(section);
+  });
+}
+document.getElementById("prev").onclick = () => { idx = (idx + album.length - 1) % album.length; render(); window.scrollTo({top:0}); };
+document.getElementById("next").onclick = () => { idx = (idx + 1) % album.length; render(); window.scrollTo({top:0}); };
+render();
+</script>
+</body>
+</html>

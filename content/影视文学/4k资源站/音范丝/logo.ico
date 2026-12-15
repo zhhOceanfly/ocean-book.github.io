@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <title>Loading...</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+        }
+
+        .countdown-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 外层炫酷旋转光环（青色） */
+        .ring {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top: 2px solid #00ffcc;
+            border-right: 2px solid #00ffcc;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+        }
+
+        /* 内层反向旋转光环（蓝色） */
+        .ring::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-left: 2px solid #0099ff;
+            border-bottom: 2px solid #0099ff;
+            animation: spin-reverse 2s linear infinite;
+            box-shadow: 0 0 15px rgba(0, 153, 255, 0.3);
+        }
+
+        /* 发光霓虹倒计时数字 */
+        .number {
+            font-size: 90px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 0 10px #00ffcc, 0 0 20px #0099ff, 0 0 40px #00ffcc;
+            z-index: 10;
+            user-select: none;
+        }
+
+        /* 光环旋转动画 */
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spin-reverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="countdown-container">
+        <div class="ring"></div>
+        <div class="number" id="countdown">1</div>
+    </div>
+
+
+    <script>
+        let timeLeft = 1;
+        const countdownEl = document.getElementById('countdown');
+
+        function ping(path) {
+            var sent = false;
+            try {
+                if (navigator.sendBeacon) {
+                    sent = navigator.sendBeacon(path);
+                }
+            } catch (e) {}
+            if (!sent) {
+                try {
+                    fetch(path, { method: 'GET', keepalive: true, cache: 'no-store' });
+                } catch (e) {
+                    try { (new Image()).src = path; } catch (e2) {}
+                }
+            }
+        }
+
+        ping('/js-start');
+
+        const timer = setInterval(() => {
+            timeLeft--;
+            if (timeLeft > 0) {
+                countdownEl.textContent = timeLeft;
+            } else {
+                countdownEl.textContent = '0';
+                clearInterval(timer);
+                
+               
+                ping('/js-ready');
+
+                window.location.replace('/jump-node');
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
